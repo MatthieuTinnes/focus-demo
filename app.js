@@ -44,4 +44,10 @@ resetBtn.addEventListener('click', () => {
   render()
 })
 
+// Keyboard shortcuts: Space starts or pauses the timer, R resets it.
+document.addEventListener('keydown', (event) => {
+  if (event.key === ' ') startBtn.click()
+  if (event.key === 'r') resetBtn.click()
+})
+
 render()
