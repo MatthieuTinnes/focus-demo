@@ -44,4 +44,20 @@ resetBtn.addEventListener('click', () => {
   render()
 })
 
+// Keyboard shortcuts: Space starts or pauses the timer, R resets it.
+document.addEventListener('keydown', (event) => {
+  // Leave browser and OS shortcuts (Ctrl+R, Cmd+R, ...) alone, and ignore auto-repeat
+  // so that holding a key does not toggle or reset the timer repeatedly.
+  if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return
+
+  if (event.key === ' ') {
+    // Stop the focused button from also being clicked natively (which would cancel
+    // out our click) and stop the page from scrolling.
+    event.preventDefault()
+    startBtn.click()
+  } else if (event.key.toLowerCase() === 'r') {
+    resetBtn.click()
+  }
+})
+
 render()
